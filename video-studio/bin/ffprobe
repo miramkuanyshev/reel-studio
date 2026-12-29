@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Small ffprobe stand-in. This computer has ffmpeg, not the ffprobe binary.
+
+Supports only the calls the local studio scripts make:
+  ffprobe -print_format json -show_format -show_streams FILE
+  ffprobe -show_entries format=duration -of csv=p=0 FILE
+  ffprobe -select_streams a -show_entries stream=index -of csv=p=0 FILE
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+
+
+def inspect(path: str) -> dict:
+    proc = subprocess.run(["ffmpeg", "-hide_banner", "-i", path], capture_output=True, text=True)
+    err = proc.stderr
+    if "Duration:" not in err and "Input #" not in err:
+        raise SystemExit(err.strip()[:300] or f"cannot read {path}")
+    duration = 0.0
+    match = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", err)
+    if match:
+        duration = int(match.group(1)) * 3600 + int(match.group(2)) * 60 + float(match.group(3))
+    fmt = "unknown"
+    named = re.search(r"Input #\d+,\s*([^,]+)", err)
+    if named:
+        fmt = named.group(1).strip()
+    streams = []
+    for line in err.splitlines():
+        head = re.search(r"Stream #\d+:(\d+)", line)
+        if not head:
+            continue
+        index = int(head.group(1))
+        if "Video:" in line:
+            codec = re.search(r"Video:\s*([A-Za-z0-9_]+)", line)
+            pix = re.search(r"(yuv[a-z0-9]+)", line)
+            size = re.search(r"(\d{2,5})x(\d{2,5})", line)
+            fps = re.search(r"([\d.]+)\s*fps", line)
+            rate = "0/1"
+            if fps:
+                rate = f"{int(round(float(fps.group(1)) * 1000))}/1000"
+            streams.append({
+                "index": index,
+                "codec_type": "video",
+                "codec_name": codec.group(1).lower() if codec else None,
+                "pix_fmt": pix.group(1) if pix else None,
+                "width": int(size.group(1)) if size else None,
+                "height": int(size.group(2)) if size else None,
+                "avg_frame_rate": rate,
+                "r_frame_rate": rate,
+                "duration": f"{duration:.6f}",
+                "disposition": {"attached_pic": 1 if "attached pic" in line else 0},
+                "side_data_list": [],
+            })
+        elif "Audio:" in line:
+            codec = re.search(r"Audio:\s*([A-Za-z0-9_]+)", line)
+            rate = re.search(r"(\d+)\s*Hz", line)
+            if "mono" in line:
+                channels = 1
+            elif "5.1" in line:
+                channels = 6
+            else:
+                channels = 2
+            streams.append({
+                "index": index,
+                "codec_type": "audio",
+                "codec_name": codec.group(1).lower() if codec else None,
+                "sample_rate": rate.group(1) if rate else "0",
+                "channels": channels,
+                "duration": f"{duration:.6f}",
+            })
+    return {
+        "format": {"duration": f"{duration:.6f}", "format_name": fmt},
+        "streams": streams,
+    }
+
+
+def main(argv: list[str]) -> int:
+    path = argv[-1]
+    if path.startswith("-"):
+        raise SystemExit("ffprobe: missing input file")
+    info = inspect(path)
+    text = " ".join(argv)
+    if "print_format" in text and "json" in text:
+        print(json.dumps(info))
+        return 0
+    if "format=duration" in text:
+        print(info["format"]["duration"])
+        return 0
+    if "stream=index" in text and re.search(r"(^|\s)a(\s|$)", text):
+        audio = [s for s in info["streams"] if s["codec_type"] == "audio"]
+        if audio:
+            print(audio[0]["index"])
+        return 0
+    print(json.dumps(info))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

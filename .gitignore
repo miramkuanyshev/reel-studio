@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+tts/.venv/
+tts/models/
+reel-studio/tools/
+node_modules/

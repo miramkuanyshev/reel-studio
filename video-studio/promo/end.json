@@ -1,0 +1,14 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 6,
+  "background": "assets/end-bg.png",
+  "title": "ЗАБЕРИ",
+  "subtitle": "инструкцию",
+  "title_size": 96,
+  "sub_size": 48,
+  "paper": "#f4efe4",
+  "accent": "#c4552a",
+  "output": "assets/end.mp4"
+}

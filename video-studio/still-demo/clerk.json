@@ -1,0 +1,48 @@
+{
+  "image": "/workspace/artifacts/imagine_images/3554f6cd-6177-4805-a912-fc0d4ce6de6a.jpg",
+  "output": "out/clerk_motion.mp4",
+  "duration": 5,
+  "fps": 30,
+  "eyes": [[0.466, 0.533, 0.006], [0.565, 0.529, 0.006]],
+  "character": {
+    "box": [0.22, 0.36, 0.74, 0.74],
+    "exclude": [[[0.34, 0.72], [0.82, 0.70], [0.84, 0.86], [0.30, 0.86]]]
+  },
+  "parts": [
+    {
+      "name": "arm",
+      "pivot": [0.43, 0.665],
+      "polygon": [[0.325, 0.635], [0.430, 0.645], [0.470, 0.685], [0.450, 0.705], [0.355, 0.705], [0.305, 0.670]],
+      "cut": "polygon",
+      "stroke": [[0.345, 0.600], [0.496, 0.716], 11],
+      "mask": "stroke",
+      "over": true,
+      "rotate": -8,
+      "slide": 0,
+      "bob": 0,
+      "one_way": true,
+      "period": 0.72
+    },
+    {
+      "name": "head",
+      "pivot": [0.50, 0.58],
+      "polygon": [[0.33, 0.39], [0.70, 0.39], [0.72, 0.62], [0.30, 0.62]],
+      "rotate": 2.6,
+      "bob": 4,
+      "period": 3.3
+    },
+    {
+      "name": "body",
+      "rest": true,
+      "pivot": [0.50, 0.64],
+      "scale": 0.01,
+      "bob": 1.5,
+      "period": 2.8
+    }
+  ],
+  "blink": {"every": 2.4, "hold": 0},
+  "camera": {"dolly": 0.04, "pan": [14, 6], "parallax": 16, "focus": [0.48, 0.62]},
+  "glow": {"center": [0.80, 0.40], "radius": 0.28, "amount": 0.32, "period": 1.35},
+  "rain": {"rect": [0.02, 0.04, 0.40, 0.38], "count": 36, "speed": 0.7},
+  "scratch": true
+}

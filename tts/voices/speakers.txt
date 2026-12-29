@@ -1,0 +1,14 @@
+Qwen3-TTS-12Hz-0.6B-CustomVoice
+Голоса (имя не зависит от регистра):
+serena
+vivian
+uncle_fu
+ryan
+aiden
+ono_anna
+sohee
+eric
+dylan
+
+Русский говорит любой из них. Отдельного русского диктора в этой модели нет.
+Голос по умолчанию для Кощея: uncle_fu

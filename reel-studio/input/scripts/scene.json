@@ -1,0 +1,17 @@
+{
+  "format": "1080x1920",
+  "fps": 30,
+  "duration": 15,
+  "scenes": [
+    {
+      "t": 0,
+      "name": "night",
+      "camera": "slow push, lateral drift"
+    },
+    {
+      "t": 7.0,
+      "name": "dawn crossfade",
+      "camera": "continues"
+    }
+  ]
+}

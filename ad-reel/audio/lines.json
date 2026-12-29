@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/workspace/ad-reel/audio/01.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 2.4,
+    "generate_seconds": 14.726,
+    "load_seconds": 1.61,
+    "realtime_factor": 6.136,
+    "rss_mb": 2830.0,
+    "text": "Хозяин лег спать."
+  },
+  {
+    "path": "/workspace/ad-reel/audio/02.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 3.52,
+    "generate_seconds": 21.723,
+    "load_seconds": 1.61,
+    "realtime_factor": 6.171,
+    "rss_mb": 3164.8,
+    "text": "Ролик обещал к утру."
+  },
+  {
+    "path": "/workspace/ad-reel/audio/03.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 4.24,
+    "generate_seconds": 25.67,
+    "load_seconds": 4.877,
+    "realtime_factor": 6.054,
+    "rss_mb": 3097.6,
+    "text": "Обычно это пять разных работ."
+  },
+  {
+    "path": "/workspace/ad-reel/audio/04.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 3.36,
+    "generate_seconds": 20.79,
+    "load_seconds": 4.877,
+    "realtime_factor": 6.188,
+    "rss_mb": 3156.4,
+    "text": "Здесь хватило одной фразы."
+  },
+  {
+    "path": "/workspace/ad-reel/audio/05.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 2.64,
+    "generate_seconds": 16.249,
+    "load_seconds": 1.569,
+    "realtime_factor": 6.155,
+    "rss_mb": 2871.6,
+    "text": "Сценарий, картинка, голос и монтаж."
+  },
+  {
+    "path": "/workspace/ad-reel/audio/06.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 2.48,
+    "generate_seconds": 15.034,
+    "load_seconds": 4.877,
+    "realtime_factor": 6.062,
+    "rss_mb": 3429.2,
+    "text": "Всё это сделал облачный компьютер."
+  },
+  {
+    "path": "/workspace/ad-reel/audio/07.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 3.2,
+    "generate_seconds": 18.775,
+    "load_seconds": 4.877,
+    "realtime_factor": 5.867,
+    "rss_mb": 3468.8,
+    "text": "Этот ролик собран так же."
+  },
+  {
+    "path": "/workspace/ad-reel/audio/08.wav",
+    "voice": "eric",
+    "language": "Russian",
+    "sample_rate": 24000,
+    "audio_seconds": 3.76,
+    "generate_seconds": 21.948,
+    "load_seconds": 4.877,
+    "realtime_factor": 5.837,
+    "rss_mb": 3477.4,
+    "text": "Забери инструкцию и собери своего сотрудника."
+  }
+]

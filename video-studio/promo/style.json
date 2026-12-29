@@ -1,0 +1,10 @@
+{
+  "name": "night-shift",
+  "aspect": "9:16",
+  "size": [1080, 1920],
+  "fps": 30,
+  "palette": {"ink": "#14110e", "paper": "#f4efe4", "accent": "#c4552a"},
+  "fonts": ["DejaVu Sans"],
+  "safe": {"top": 220, "bottom": 420, "side": 80},
+  "motion": "камера живых кадров, титр только в финале"
+}

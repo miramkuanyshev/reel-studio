@@ -1,0 +1,14 @@
+{
+  "output": {"path": "out/final.mp4", "width": 1080, "height": 1920, "fps": 30, "crf": 18, "preset": "veryfast"},
+  "fit": "cover",
+  "clips": [
+    {"src": "assets/title.mp4", "in": 0, "out": 4},
+    {"image": "assets/still.png", "duration": 4.5, "motion": "zoom-in", "transition": {"type": "fade", "duration": 0.4}},
+    {"src": "assets/end.mp4", "in": 0, "out": 4, "transition": {"type": "fade", "duration": 0.35}}
+  ],
+  "audio": {
+    "clip_audio_volume": 0,
+    "music": {"src": "assets/bed.wav", "volume": 0.8, "duck": false, "fade_in": 0.4, "fade_out": 1.4},
+    "loudness": -14
+  }
+}

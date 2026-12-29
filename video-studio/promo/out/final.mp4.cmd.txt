@@ -1,0 +1,24 @@
+ffmpeg -hide_banner -y -ss 0.000 -t 6.000 -i /workspace/artifacts/imagine_videos/3457923e-3d48-4d66-9f38-9ff45f11a7ed.mp4 -ss 0.000 -t 6.000 -i /workspace/artifacts/imagine_videos/6aba53e6-43ac-4866-b553-63c476e92e4f.mp4 -ss 0.000 -t 6.000 -i /workspace/artifacts/imagine_videos/a129cd1d-1dc0-4961-bb19-e5f11a5cc27c.mp4 -ss 0.000 -t 6.000 -i /workspace/artifacts/imagine_videos/20cd3c29-c66e-47dc-8dd8-d62d6ba58c68.mp4 -ss 0.000 -t 6.000 -i /workspace/video-studio/promo/assets/end.mp4 -i /workspace/video-studio/promo/assets/vo_paced.wav -i /workspace/video-studio/promo/assets/bed.wav -filter_complex '[0:v]setpts=(PTS-STARTPTS)/0.8,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p,setsar=1,settb=AVTB[v0];
+[0:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atempo=0.800000,volume=0,apad,atrim=0:7.500[a0];
+[1:v]setpts=(PTS-STARTPTS)/0.8,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p,setsar=1,settb=AVTB[v1];
+[1:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atempo=0.800000,volume=0,apad,atrim=0:7.500[a1];
+[2:v]setpts=(PTS-STARTPTS)/0.6,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p,setsar=1,settb=AVTB[v2];
+[2:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atempo=0.600000,volume=0,apad,atrim=0:10.000[a2];
+[3:v]setpts=(PTS-STARTPTS)/0.75,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p,setsar=1,settb=AVTB[v3];
+[3:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atempo=0.750000,volume=0,apad,atrim=0:8.000[a3];
+[4:v]setpts=(PTS-STARTPTS)/1,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p,setsar=1,settb=AVTB[v4];
+[4:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0,apad,atrim=0:6.000[a4];
+[v0][v1]xfade=transition=fade:duration=0.400:offset=7.100[jv1];
+[a0][a1]acrossfade=d=0.400[ja1];
+[jv1][v2]xfade=transition=fade:duration=0.400:offset=14.200[jv2];
+[ja1][a2]acrossfade=d=0.400[ja2];
+[jv2][v3]xfade=transition=fade:duration=0.400:offset=23.800[jv3];
+[ja2][a3]acrossfade=d=0.400[ja3];
+[jv3][v4]xfade=transition=fade:duration=0.400:offset=31.400[jv4];
+[ja3][a4]acrossfade=d=0.400[ja4];
+[jv4]ass='"'"'/workspace/video-studio/promo/captions.ass'"'"'[vcap];
+[5:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=0|0,volume=1,apad,atrim=0:37.400,asplit=2[vo][vosc];
+[6:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=0|0,volume=0.55,apad,atrim=0:37.400,afade=t=in:st=0.000:d=0.600,afade=t=out:st=35.600:d=1.800[mus];
+[mus][vosc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[musd];
+[ja4][vo][musd]amix=inputs=3:duration=first:normalize=0[mix];
+[mix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]' -map '[vcap]' -map '[aout]' -t 37.400 -r 30 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart /workspace/video-studio/promo/out/final.mp4

@@ -1,0 +1,18 @@
+{
+  "output": {"path": "out/final.mp4", "width": 1080, "height": 1920, "fps": 30, "crf": 18, "preset": "veryfast"},
+  "fit": "cover",
+  "clips": [
+    {"src": "assets/leave.mp4", "in": 0, "out": 6, "speed": 0.8},
+    {"src": "assets/mess.mp4", "in": 0, "out": 6, "speed": 0.8, "transition": {"type": "fade", "duration": 0.4}},
+    {"src": "assets/clerk.mp4", "in": 0, "out": 6, "speed": 0.6, "transition": {"type": "fade", "duration": 0.4}},
+    {"src": "assets/dawn.mp4", "in": 0, "out": 6, "speed": 0.75, "transition": {"type": "fade", "duration": 0.4}},
+    {"src": "assets/end.mp4", "in": 0, "out": 6, "transition": {"type": "fade", "duration": 0.4}}
+  ],
+  "audio": {
+    "clip_audio_volume": 0,
+    "voiceover": {"src": "assets/vo_paced.wav", "start": 0, "volume": 1},
+    "music": {"src": "assets/bed.wav", "volume": 0.55, "duck": true, "fade_in": 0.6, "fade_out": 1.8},
+    "loudness": -14
+  },
+  "captions": "captions.ass"
+}

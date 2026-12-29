@@ -1,0 +1,13 @@
+ffmpeg -hide_banner -y -ss 0.000 -t 4.000 -i /workspace/video-studio/demo/assets/title.mp4 -loop 1 -framerate 30 -t 4.500 -i /workspace/ad-reel/output/cover.png -ss 0.000 -t 4.000 -i /workspace/video-studio/demo/assets/end.mp4 -i /workspace/video-studio/demo/assets/bed.wav -filter_complex '[0:v]setpts=(PTS-STARTPTS)/1,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p,setsar=1,settb=AVTB[v0];
+[0:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0,apad,atrim=0:4.000[a0];
+[1:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='"'"'1+0.12*on/135'"'"':x='"'"'iw/2-(iw/zoom/2)'"'"':y='"'"'ih/2-(ih/zoom/2)'"'"':d=1:s=1080x1920:fps=30,fps=30,format=yuv420p,setsar=1,settb=AVTB[v1];
+anullsrc=r=48000:cl=stereo,atrim=0:4.500,asetpts=PTS-STARTPTS[a1];
+[2:v]setpts=(PTS-STARTPTS)/1,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p,setsar=1,settb=AVTB[v2];
+[2:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0,apad,atrim=0:4.000[a2];
+[v0][v1]xfade=transition=fade:duration=0.400:offset=3.600[jv1];
+[a0][a1]acrossfade=d=0.400[ja1];
+[jv1][v2]xfade=transition=fade:duration=0.350:offset=7.750[jv2];
+[ja1][a2]acrossfade=d=0.350[ja2];
+[3:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=0|0,volume=0.8,apad,atrim=0:11.750,afade=t=in:st=0.000:d=0.400,afade=t=out:st=10.350:d=1.400[musd];
+[ja2][musd]amix=inputs=2:duration=first:normalize=0[mix];
+[mix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]' -map '[jv2]' -map '[aout]' -t 11.750 -r 30 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart /workspace/video-studio/demo/out/final.mp4

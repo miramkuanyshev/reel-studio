@@ -1,0 +1,12 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 4,
+  "background": "assets/night.png",
+  "title": "ПРОВЕРЕНО",
+  "subtitle": "монтаж прошёл контроль",
+  "paper": "#f4efe4",
+  "accent": "#c4552a",
+  "output": "assets/end.mp4"
+}
