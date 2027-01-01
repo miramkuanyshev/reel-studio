@@ -23,7 +23,7 @@ ElevenLabs и стоковые API не нужны и не подключают�
 ```
 
 ```
-python3 .grok/skills/motion-local/scripts/motion.py scene.json
+python3 skills/motion-local/scripts/motion.py scene.json
 ```
 
 Правила, которые здесь обязательны:

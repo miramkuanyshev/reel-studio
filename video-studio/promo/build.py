@@ -13,7 +13,7 @@ from PIL import Image, ImageEnhance
 
 ROOT = Path(__file__).resolve().parent
 WS = ROOT.parents[1]
-SKILL = WS / ".grok" / "skills"
+SKILL = WS / "skills"
 os.environ["PATH"] = str(WS / "video-studio" / "bin") + os.pathsep + os.environ["PATH"]
 
 CLIPS = {

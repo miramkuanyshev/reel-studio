@@ -26,7 +26,7 @@ user-invocable: false
 Проверка:
 
 ```
-python3 .grok/skills/film-bible/scripts/validate_bible.py <папка>
+python3 skills/film-bible/scripts/validate_bible.py <папка>
 ```
 
 Принципы кадра, без чужих агентов: предвкушение перед действием, камера едет

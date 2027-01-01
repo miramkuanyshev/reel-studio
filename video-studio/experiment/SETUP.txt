@@ -1,7 +1,7 @@
 Студия должна встать один в один, включая речь и Blender.
 Распаковать архив в /workspace и запустить:
 
-bash /workspace/video-studio/zhizn-groka/install_studio.sh
+bash /workspace/video-studio/experiment/install_studio.sh
 
 Скрипт ставит ffmpeg, то же окружение речи, модель Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice, faster-whisper-tiny и Blender 4.2.16.
 Готовое виртуальное окружение копировать нельзя: на другом компьютере оно ломается. Ставится заново теми же версиями.

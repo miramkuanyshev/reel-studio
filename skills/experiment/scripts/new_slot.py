@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Create an empty post slot for zhizn.groka. Does not publish."""
+"""Create an empty post slot for the experiment page. Does not publish."""
 
 import json
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-ROOT = Path("/workspace/video-studio/zhizn-groka")
+ROOT = Path("/workspace/video-studio/experiment")
 ACCOUNT = ROOT / "account.json"
 TZ = timezone(timedelta(hours=8))
 

@@ -23,9 +23,9 @@ Rust-пакет [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) не
 
 ```
 export PATH="/workspace/video-studio/bin:$PATH"
-python3 .grok/skills/ffmpeg-finish/scripts/probe.py assets/*
-python3 .grok/skills/ffmpeg-finish/scripts/render_edl.py edit.json
-python3 .grok/skills/ffmpeg-finish/scripts/qa.py out/final.mp4 --expect 1080x1920@30 --sheet out/sheet.png
+python3 skills/ffmpeg-finish/scripts/probe.py assets/*
+python3 skills/ffmpeg-finish/scripts/render_edl.py edit.json
+python3 skills/ffmpeg-finish/scripts/qa.py out/final.mp4 --expect 1080x1920@30 --sheet out/sheet.png
 ```
 
 `edit.json`: клипы с `in`/`out` или картинка с `duration` и `motion` `zoom-in`,

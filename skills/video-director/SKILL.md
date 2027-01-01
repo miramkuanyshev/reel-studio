@@ -16,7 +16,7 @@ user-invocable: false
 
 Маршрут на этом компьютере один, бесплатный:
 
-1. `python3 .grok/skills/video-director/scripts/new_project.py <папка>`
+1. `python3 skills/video-director/scripts/new_project.py <папка>`
 2. Заполнить бриф, `style.json`, `characters.json`, `shots.json`.
 3. `film-bible` — `validate_bible.py` должен вернуть `ok: true` до рендера.
 4. Картинка: уже готовые кадры, либо `motion-local` (Pillow). Не покупать API.

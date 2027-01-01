@@ -18,9 +18,9 @@ python3 -m venv "$ROOT/tts/.venv"
 PIP="$ROOT/tts/.venv/bin/pip"
 "$PIP" install -U pip
 "$PIP" install torch==2.14.1+cpu torchaudio==2.11.1+cpu --index-url https://download.pytorch.org/whl/cpu
-grep -v -E '^(torch|torchaudio)==' "$ROOT/video-studio/zhizn-groka/requirements-tts.txt" > /tmp/tts-reqs.txt
+grep -v -E '^(torch|torchaudio)==' "$ROOT/video-studio/experiment/requirements-tts.txt" > /tmp/tts-reqs.txt
 "$PIP" install -r /tmp/tts-reqs.txt
-"$PIP" install -r "$ROOT/video-studio/zhizn-groka/requirements.txt"
+"$PIP" install -r "$ROOT/video-studio/experiment/requirements.txt"
 
 export HF_HOME="$ROOT/tts/models"
 "$ROOT/tts/.venv/bin/huggingface-cli" download Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice

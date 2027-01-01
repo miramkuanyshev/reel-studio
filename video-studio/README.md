@@ -1,6 +1,6 @@
 # Локальная студия
 
-Четыре навыка в `.grok/skills/`. Скрипты запускаются обычным `python3`.
+Четыре навыка в `skills/`. Скрипты запускаются обычным `python3`. Любая нейросеть может их прочитать и запустить.
 
 1. **video-director** — папка проекта и порядок работ.
 2. **film-bible** — стиль, персонажи, раскадровка, проверка до рендера.
@@ -11,12 +11,12 @@
 
 ```bash
 export PATH="/workspace/video-studio/bin:$PATH"
-python3 .grok/skills/video-director/scripts/new_project.py my-film
+python3 skills/video-director/scripts/new_project.py my-film
 # править brief.md, style.json, characters.json, shots.json
-python3 .grok/skills/film-bible/scripts/validate_bible.py my-film
-python3 .grok/skills/motion-local/scripts/motion.py my-film/title.json
-python3 .grok/skills/ffmpeg-finish/scripts/render_edl.py my-film/edit.json
-python3 .grok/skills/ffmpeg-finish/scripts/qa.py my-film/out/final.mp4 \
+python3 skills/film-bible/scripts/validate_bible.py my-film
+python3 skills/motion-local/scripts/motion.py my-film/title.json
+python3 skills/ffmpeg-finish/scripts/render_edl.py my-film/edit.json
+python3 skills/ffmpeg-finish/scripts/qa.py my-film/out/final.mp4 \
   --expect 1080x1920@30 --sheet my-film/out/sheet.png
 ```
 

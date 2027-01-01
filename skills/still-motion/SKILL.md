@@ -14,7 +14,7 @@ user-invocable: false
 Кадр уже есть. Этот навык двигает то, что внутри кадра, а не только масштаб.
 
 ```
-python3 .grok/skills/still-motion/scripts/animate.py scene.json
+python3 skills/still-motion/scripts/animate.py scene.json
 ```
 
 Сцена — JSON:
