@@ -19,12 +19,12 @@
 - Сборка `ffmpeg-skill` на Rust: исходники на Rust, отдельного ffprobe в системе нет.
 - 16 навыков OpenCode и 14 навыков agentic ради количества. Рабочих навыка четыре.
 
-## Среда Grok Bot
+## Навыки
 
 Навык — папка `.grok/skills/<имя>/SKILL.md` с полями `name` и `description`.
-Бот видит описание и открывает файл, когда просьба про видео. Формат Claude
-`SKILL.md` читается, но пути `~/.claude` и `~/.config/opencode` здесь не
-используются. Скрипт запускается обычным `python3` из этой среды.
+Описание говорит, когда открывать файл. Формат `SKILL.md` читается, но пути
+`~/.claude` и `~/.config/opencode` здесь не используются. Скрипт запускается
+обычным `python3`.
 
 Уже было и не трогалось: `ffmpeg` 7.0.2, Pillow, OpenCV, numpy, Qwen3-TTS,
 `reel-studio/`, `ad-reel/`. Добавлен только `/workspace/video-studio/bin/ffprobe`
