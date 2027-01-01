@@ -1,8 +1,26 @@
 #!/bin/bash
-# Ставит ту же студию: речь Qwen3-TTS и Blender 4.2.16 тоже.
+# Ставит студию: речь Qwen3-TTS, Blender 4.2.16, faster-whisper и Remotion.
+# Корень — каталог репозитория, не жёсткий /workspace. STUDIO_ROOT его подменяет.
 set -euo pipefail
-ROOT=/workspace
+ROOT="${STUDIO_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cd "$ROOT"
+
+WITH_WHISPER=1
+WITH_REMOTION=1
+for arg in "$@"; do
+  case "$arg" in
+    --with-whisper) WITH_WHISPER=1 ;;
+    --without-whisper) WITH_WHISPER=0 ;;
+    --with-remotion) WITH_REMOTION=1 ;;
+    --without-remotion) WITH_REMOTION=0 ;;
+    *) echo "неизвестный флаг: $arg" >&2; exit 1 ;;
+  esac
+done
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "python3 не найден" >&2
+  exit 1
+fi
 
 if ! command -v ffmpeg >/dev/null 2>&1; then
   if command -v apt-get >/dev/null 2>&1; then
@@ -37,3 +55,19 @@ fi
 echo "READY ffmpeg=$(ffmpeg -version | head -1)"
 echo "READY blender=$BLENDER"
 echo "READY model=Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+
+if [ "$WITH_WHISPER" = 1 ]; then
+  python3 -m venv "$ROOT/whisper/.venv"
+  "$ROOT/whisper/.venv/bin/pip" install -U pip
+  "$ROOT/whisper/.venv/bin/pip" install -r "$ROOT/whisper/requirements.txt"
+  echo "READY whisper=$ROOT/whisper/.venv/bin/python"
+fi
+
+if [ "$WITH_REMOTION" = 1 ]; then
+  if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+    echo "node или npm не найден, Remotion пропущен" >&2
+  else
+    (cd "$ROOT/remotion" && npm install)
+    echo "READY remotion=$ROOT/remotion"
+  fi
+fi
