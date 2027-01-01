@@ -24,7 +24,7 @@
 ## Установка
 
 ```bash
-git clone https://github.com/miramkuanyshev/zhizn-groka-studio.git /workspace
+git clone https://github.com/miramkuanyshev/reel-studio.git /workspace
 bash /workspace/video-studio/zhizn-groka/install_studio.sh
 ```
 
@@ -76,7 +76,7 @@ The script expects the tree to live at `/workspace`.
 ## Install
 
 ```bash
-git clone https://github.com/miramkuanyshev/zhizn-groka-studio.git /workspace
+git clone https://github.com/miramkuanyshev/reel-studio.git /workspace
 bash /workspace/video-studio/zhizn-groka/install_studio.sh
 ```
 

@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1080, 1920, 30
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NARR = "/workspace/artifacts/workspace/ad-reel/audio/narration.mp3"
-OUT = Path("/workspace/ad-reel/output/grok-bot-reel.mp4")
+OUT = Path("/workspace/ad-reel/output/reel.mp4")
 COVER = Path("/workspace/ad-reel/output/cover.png")
 TMP = Path("/workspace/ad-reel/audio/v2")
 

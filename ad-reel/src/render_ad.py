@@ -203,7 +203,7 @@ def make_assets():
     paste_local(note, line_a, (note.width - line_a.width) / 2, 90)
     paste_local(note, line_b, (note.width - line_b.width) / 2, 250)
     task_text = text_card("Сделай вертикальный ролик к утру.", 58, (255, 244, 230, 255), 820)
-    who = text_card("одна фраза для Grok Bot", 34, (255, 196, 120, 255), 760, bold=False)
+    who = text_card("одна фраза на компьютер", 34, (255, 196, 120, 255), 760, bold=False)
     task_h = task_text.height + who.height + 110
     task = rounded((920, task_h), 32, (16, 18, 28, 235), outline=(255, 196, 120, 255), width=3)
     paste_local(task, task_text, (task.width - task_text.width) / 2, 40)
@@ -277,7 +277,7 @@ def render():
     night, dawn, vign = make_backgrounds()
     assets = make_assets()
     frames = int(round(duration * FPS))
-    out_path = OUT / "grok-bot-reel.mp4"
+    out_path = OUT / "reel.mp4"
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0",
@@ -331,7 +331,7 @@ def render():
             elif name == "result":
                 card = assets["done"]
                 paste(frame, card, (W - card.width) / 2 + sway * 0.4, 700)
-                cap = text_card("Камеры не было. Это собрал Grok Bot.", 36, (255, 228, 196, 255), 960)
+                cap = text_card("Камеры не было. Это собрала студия.", 36, (255, 228, 196, 255), 960)
                 paste(frame, cap, (W - cap.width) / 2, 1080)
             else:
                 a, b, c = assets["cta"]
